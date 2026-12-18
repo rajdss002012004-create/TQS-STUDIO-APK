@@ -15,7 +15,8 @@ jobs:
       - name: Unzip & Patch Android Project
         run: |
           mkdir -p project
-                ZIP_FILE="TQS_Studio_v2_LOGO_FIXED.zip"
+          ZIP_FILE=$(ls -S *.zip | head -n 1)
+     
 
           echo "Unzipping: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d project
