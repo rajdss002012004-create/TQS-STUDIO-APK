@@ -15,7 +15,8 @@ jobs:
       - name: Unzip & Patch Android Project
         run: |
           mkdir -p project
-          ZIP_FILE=$(ls *.zip | head -n 1)
+                ZIP_FILE="TQS_Studio_v2_LOGO_FIXED.zip"
+
           echo "Unzipping: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d project
           python3 -c "p='project/app/src/main/java/com/thequestionsetter/studio/LocalAssetServer.kt'; b=open(p,'rb').read().replace(b'\r\n', b'\\\\r\\\\n'); open(p,'wb').write(b)"
